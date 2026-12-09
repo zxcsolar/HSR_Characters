@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Доска стикеров · Персонажи игры Honkai: Star Rail</title>
+    <meta name="description" content="Фан-сайт Honkai: Star Rail" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('astral-theme') === 'light' ? 'light' : 'dark';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/js/site.js"></script>
+  </head>
+  <body class="has-falling-stars">
+    <div class="falling-stars" aria-hidden="true">
+      <span style="--star-x: 4%; --star-delay: -0s"></span
+      ><span style="--star-x: 9%; --star-delay: -7s"></span
+      ><span style="--star-x: 14%; --star-delay: -14s"></span
+      ><span style="--star-x: 19%; --star-delay: -21s"></span
+      ><span style="--star-x: 24%; --star-delay: -28s"></span
+      ><span style="--star-x: 28%; --star-delay: -4s"></span
+      ><span style="--star-x: 33%; --star-delay: -11s"></span
+      ><span style="--star-x: 38%; --star-delay: -18s"></span
+      ><span style="--star-x: 42%; --star-delay: -25s"></span
+      ><span style="--star-x: 47%; --star-delay: -1s"></span
+      ><span style="--star-x: 51%; --star-delay: -8s"></span
+      ><span style="--star-x: 56%; --star-delay: -15s"></span
+      ><span style="--star-x: 61%; --star-delay: -22s"></span
+      ><span style="--star-x: 65%; --star-delay: -29s"></span
+      ><span style="--star-x: 70%; --star-delay: -5s"></span
+      ><span style="--star-x: 76%; --star-delay: -12s"></span
+      ><span style="--star-x: 80%; --star-delay: -19s"></span
+      ><span style="--star-x: 85%; --star-delay: -26s"></span
+      ><span style="--star-x: 90%; --star-delay: -2s"></span
+      ><span style="--star-x: 94%; --star-delay: -9s"></span
+      ><span style="--star-x: 98%; --star-delay: -16s"></span>
+    </div>
+    <a class="skip" href="#content">К содержанию</a>
+    <header class="top">
+      <div class="shell top-inner">
+        <a class="brand" href="/"
+          ><span class="brand-icon" aria-hidden="true">✦</span
+          ><strong>Персонажи игры Honkai: Star Rail</strong></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Открыть меню"
+          hidden
+        >
+          ☰
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Разделы сайта">
+          <a href="/">Главная</a><a href="/gallery.html">Галерея</a
+          ><a href="/board.html" aria-current="page">Доска стикеров</a
+          ><a href="/characters.html">Истории персонажей</a
+          ><a href="/login.html">Вход</a>
+        </nav>
+        <button
+          type="button"
+          class="theme"
+          id="theme"
+          aria-label="Сменить тему"
+        ></button>
+      </div>
+    </header>
+    <main id="content" class="shell">
+      <div class="pagehead">
+        <h1>Доска стикеров</h1>
+        <p>
+          Заметки, цитаты и идеи для отряда. Стикеры сохраняются в этом
+          браузере.
+        </p>
+      </div>
+      <div class="board-layout">
+        <form id="note-form" class="panel">
+          <h2 id="editor-title">Новый стикер</h2>
+          <label
+            >Заголовок
+            <input
+              name="title"
+              maxlength="60"
+              required
+              placeholder="Например, идеи для отряда"
+          /></label>
+          <label
+            >Текст
+            <textarea
+              name="body"
+              maxlength="300"
+              rows="4"
+              required
+              placeholder="Что хочется запомнить?"
+            ></textarea>
+          </label>
+          <label
+            >Цвет
+            <select name="color">
+              <option value="sand">Золотой</option>
+              <option value="lilac">Сиреневый</option>
+              <option value="mint">Мятный</option>
+            </select></label
+          >
+          <button class="primary" type="submit" id="note-submit">
+            Добавить стикер</button
+          ><button type="button" class="secondary" id="cancel-edit" hidden>
+            Отменить правку
+          </button>
+          <p id="note-status" class="sr" role="status"></p>
+        </form>
+        <div class="board-surface">
+          <p id="empty-notes" hidden>Здесь появятся твои стикеры.</p>
+          <div id="notes" class="grid"></div>
+        </div>
+      </div>
+    </main>
+    <footer class="shell">
+      <span>✦ &nbsp; Персонажи игры Honkai: Star Rail</span
+      ><span
+        >Фан-сайт · Иллюстрации © HoYoverse ·
+        <a href="https://hsr.hoyoverse.com/ru-ru/home"
+          >Официальный сайт</a
+        ></span
+      >
+    </footer>
+    <dialog id="lightbox" aria-labelledby="picture-title">
+      <form method="dialog">
+        <button class="close" aria-label="Закрыть">×</button>
+      </form>
+      <img alt="" />
+      <p id="picture-title"></p>
+    </dialog>
+  </body>
+</html>
